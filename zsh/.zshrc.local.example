@@ -1,5 +1,4 @@
-# Template for ~/.zshrc.local (machine-private, never commit).
-# Copy to ~/.zshrc.local and chmod 600, then fill in real values.
+# Copy to ~/.zshrc.local, chmod 600. Never commit.
 export AI_GATEWAY_KEY="..."
 export ANTHROPIC_BASE_URL="https://YOUR-HOST"
 export ANTHROPIC_AUTH_TOKEN="$AI_GATEWAY_KEY"
