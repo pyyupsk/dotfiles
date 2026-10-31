@@ -12,6 +12,7 @@ depends=(
   qt6-base qt6-declarative
 )
 makedepends=(git cmake extra-cmake-modules)
+options=(!debug)
 provides=(plasma-control-center)
 conflicts=(plasma-control-center)
 source=("plasma-control-center::git+file://$HOME/.local/src/plasma-control-center")
