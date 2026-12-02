@@ -102,6 +102,12 @@ step_theme() {
   [[ -d $src ]] || git clone --branch "$THEME_TAG" "$THEME_REPO" "$src"
   (cd "$src" && sudo ./src/scripts/installer_backend.py install --wizard-options "$THEME_CHOICES")
   systemctl --user disable --now mac-tahoe-liquid-kde-theme.timer 2>/dev/null || true
+  # the theme's dark JPEG shows blocks in dark gradients; use the lossless 6K PNG
+  local dark=~/.local/share/wallpapers/MacGoldenGate/contents/images_dark
+  if [[ -d $dark && ! -f $dark/6016x4147.png ]]; then
+    rm -f "$dark"/*.jpg
+    cp ~/Pictures/Wallpapers/27-Golden-Gate-Dark.png "$dark/6016x4147.png"
+  fi
   # the theme adds the Plymouth logo; rebuild so the boot splash shows it
   sudo mkinitcpio -P
 }
