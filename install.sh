@@ -203,6 +203,9 @@ step_apps() {
     chmod +x ~/Applications/T3-Code.AppImage
   fi
 
+  say "Steam (Flatpak, controller udev rules come from steam-devices-git)"
+  flatpak install -y --noninteractive flathub com.valvesoftware.Steam
+
   say "Roblox (Sober)"
   flatpak install -y --noninteractive flathub org.vinegarhq.Sober
 

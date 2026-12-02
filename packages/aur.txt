@@ -8,6 +8,7 @@ python-openrazer-git
 rtk-bin
 spicetify-bin
 spotify
+steam-devices-git
 vesktop-bin
 visual-studio-code-bin
 zsh-theme-powerlevel10k
