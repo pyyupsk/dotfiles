@@ -61,8 +61,7 @@
     "simple-english@simple-english": true,
     "watch@claude-video": true,
     "claude-code-setup@claude-plugins-official": true,
-    "vercel@claude-plugins-official": true,
-    "cloudflare@cloudflare": true
+    "humanizer@humanizer": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -87,6 +86,12 @@
       "source": {
         "source": "github",
         "repo": "cloudflare/skills"
+      }
+    },
+    "humanizer": {
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
       }
     }
   },
