@@ -1,0 +1,45 @@
+{
+    "input": {
+        "blocklist": [],
+        "plugins_order": [
+            "equalizer#0",
+            "rnnoise#0"
+        ],
+        "equalizer#0": {
+            "input-gain": 0.0,
+            "output-gain": 0.0,
+            "num-bands": 1,
+            "left": {
+                "band0": {
+                    "type": "Hi-pass",
+                    "mode": "RLC (BT)",
+                    "slope": "x2",
+                    "frequency": 90.0,
+                    "q": 0.707,
+                    "gain": 0.0,
+                    "mute": false,
+                    "solo": false,
+                    "width": 4.0
+                }
+            },
+            "right": {
+                "band0": {
+                    "type": "Hi-pass",
+                    "mode": "RLC (BT)",
+                    "slope": "x2",
+                    "frequency": 90.0,
+                    "q": 0.707,
+                    "gain": 0.0,
+                    "mute": false,
+                    "solo": false,
+                    "width": 4.0
+                }
+            }
+        },
+        "rnnoise#0": {
+            "bypass": false,
+            "enable-vad": false,
+            "use-standard-model": true
+        }
+    }
+}

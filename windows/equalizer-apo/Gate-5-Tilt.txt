@@ -1,0 +1,8 @@
+# Gate 5 Tilt (generated from EasyEffects preset, target: timmyv squig JM-1 DF -1 dB/oct)
+Preamp: -2 dB
+Filter 1: ON LSC Fc 80 Hz Gain -4 dB Q 0.6
+Filter 2: ON PK Fc 450 Hz Gain 2 dB Q 0.8
+Filter 3: ON PK Fc 1700 Hz Gain -2.5 dB Q 1.6
+Filter 4: ON PK Fc 5500 Hz Gain -3.5 dB Q 1.4
+Filter 5: ON PK Fc 10000 Hz Gain 3 dB Q 3
+Filter 6: ON HSC Fc 13000 Hz Gain -3 dB Q 0.7

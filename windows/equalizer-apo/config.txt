@@ -1,0 +1,1 @@
+Include: D:\Gate-EQ\Gate-6-Deep.txt

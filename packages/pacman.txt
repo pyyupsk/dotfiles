@@ -7,11 +7,13 @@ base-devel
 bat
 breeze-gtk
 btop
+calf
 discover
 dkms
 docker
 docker-compose
 dolphin
+easyeffects
 efibootmgr
 eza
 flatpak
@@ -31,6 +33,7 @@ libnotify
 linux
 linux-firmware
 linux-headers
+lsp-plugins-lv2
 mise
 mkinitcpio
 networkmanager

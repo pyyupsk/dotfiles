@@ -1,0 +1,6 @@
+# Gate 4 Valorant (Windows only): Stock + less rumble, footsteps/voice 2.5 kHz, fill the Gate 10 kHz dip for HRTF direction cues
+Preamp: -3 dB
+Filter 1: ON LSC Fc 105 Hz Gain -2 dB Q 0.7
+Filter 2: ON PK Fc 2500 Hz Gain 2 dB Q 1
+Filter 3: ON PK Fc 9000 Hz Gain 3 dB Q 2.2
+Filter 4: ON HSC Fc 12000 Hz Gain -1 dB Q 0.7

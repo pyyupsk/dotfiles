@@ -1,0 +1,2 @@
+# Gate 0 Stock (generated from EasyEffects preset)
+Preamp: 0 dB

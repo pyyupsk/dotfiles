@@ -1,0 +1,9 @@
+# Gate 2 Mix (generated from EasyEffects preset)
+Preamp: -4 dB
+Filter 1: ON LSC Fc 105 Hz Gain 1.5 dB Q 0.7
+Filter 2: ON PK Fc 66 Hz Gain 1 dB Q 1.2
+Filter 3: ON PK Fc 185 Hz Gain -1.5 dB Q 1
+Filter 4: ON PK Fc 600 Hz Gain 1.2 dB Q 1
+Filter 5: ON PK Fc 1450 Hz Gain -1 dB Q 1.3
+Filter 6: ON PK Fc 8800 Hz Gain 3.5 dB Q 1.4
+Filter 7: ON HSC Fc 10000 Hz Gain -1.5 dB Q 0.7
