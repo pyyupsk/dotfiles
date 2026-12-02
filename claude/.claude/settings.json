@@ -82,12 +82,6 @@
         "repo": "bradautomates/claude-video"
       }
     },
-    "cloudflare": {
-      "source": {
-        "source": "github",
-        "repo": "cloudflare/skills"
-      }
-    },
     "humanizer": {
       "source": {
         "source": "github",
