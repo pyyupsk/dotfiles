@@ -40,7 +40,7 @@
     ".title-actions": "display: none !important",
     ".title.show-file-icons .label-container .monaco-icon-label.file-icon": "justify-content: center; padding: 0 !important",
     ".title .monaco-icon-label:after": "margin-right: 0",
-    ".title .monaco-icon-label.file-icon": "margin: 0 60px"
+    ".title .monaco-icon-label.file-icon": "margin: 0 60px",
   },
   "editor.fontFamily": "JetBrainsMono Nerd Font",
   "editor.fontSize": 15,
@@ -63,25 +63,26 @@
   "redhat.telemetry.enabled": false,
   "workbench.activityBar.compact": true,
   "json.schemaDownload.trustedDomains": {
+    "https://biomejs.dev": true,
     "https://developer.microsoft.com/json-schemas/": true,
     "https://json-schema.org/": true,
     "https://json.schemastore.org/": true,
     "https://models.dev/model-schema.json": true,
     "https://opencode.ai/config.json": true,
     "https://opencode.ai/tui.json": true,
+    "https://r2.better-t-stack.dev/schema.json": true,
     "https://raw.githubusercontent.com/devcontainers/spec/": true,
+    "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json": true,
     "https://raw.githubusercontent.com/microsoft/vscode/": true,
     "https://schemastore.azurewebsites.net/": true,
     "https://spec.openapis.org/": true,
+    "https://ui.shadcn.com/schema.json": true,
     "https://www.schemastore.org/": true
-  },
-  "[markdown]": {
-    "editor.defaultFormatter": "yzhang.markdown-all-in-one"
   },
   "workbench.editorAssociations": {
     "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.qrc": "default",
-    "*.qrc": "qt-core.qrcEditor"
   },
-  "qt-qml.qmlls.customExePath": "/usr/lib/qt6/bin/qmlls",
-  "qt-qml.doNotAskForQmllsDownload": true
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one",
+  },
 }
