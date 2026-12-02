@@ -60,11 +60,15 @@ step_system() {
     grep -q ' splash' \"\$f\" || sed -i 's/^options .*/& $opts/' \"\$f\"
   done"
 
-  sudo systemctl enable sddm NetworkManager tailscaled fstrim.timer paccache.timer \
+  sudo systemctl enable sddm systemd-oomd NetworkManager tailscaled fstrim.timer paccache.timer \
     nvidia-suspend nvidia-resume nvidia-hibernate
   # OpenRazer: plugdev may use the mouse, the daemon restores DPI at login
   sudo gpasswd -a "$USER" plugdev
   systemctl --user enable openrazer-daemon.service
+
+  # 16 GB swapfile behind zram (lower priority), like a Windows page file
+  [[ -f /swapfile ]] || sudo mkswap --file --size 16G /swapfile
+  grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap defaults,pri=10 0 0' | sudo tee -a /etc/fstab >/dev/null
 }
 
 step_fonts() {
