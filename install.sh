@@ -42,7 +42,7 @@ step_stow() {
   say "Link dotfiles into \$HOME"
   mkdir -p ~/.claude ~/.config/opencode ~/.local/share/icons
   (cd "$DOT" && stow --no-folding zsh git mise opencode ssh claude alacritty \
-    icons fontconfig vscode)
+    icons fontconfig vscode bin)
   [[ -f ~/.zshrc.local ]] || install -m 600 "$DOT/zsh/.zshrc.local.example" ~/.zshrc.local
   [[ "$(getent passwd "$USER" | cut -d: -f7)" == /usr/bin/zsh ]] || chsh -s /usr/bin/zsh
 }
@@ -219,7 +219,7 @@ step_check() {
   no_missing_packages() { ! pacman -T $(cat "$DOT"/packages/*.txt) | grep -q .; }
   stow_clean() {
     (cd "$DOT" && stow -n -v --no-folding zsh git mise opencode ssh claude alacritty \
-      icons fontconfig vscode 2>&1) | grep -qv -e '^WARNING' -e '^$' && return 1 || return 0
+      icons fontconfig vscode bin 2>&1) | grep -qv -e '^WARNING' -e '^$' && return 1 || return 0
   }
   apps_hidden() {
     local name

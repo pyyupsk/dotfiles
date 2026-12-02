@@ -27,6 +27,7 @@ Folders of three kinds live here. Stow packages are linked into `$HOME`. Copied 
 | `alacritty/`       | stow             | Terminal look, Shift+Enter for Claude Code                                                                   |
 | `fontconfig/`      | stow             | SF Pro for the UI, Noto Sans Thai for Thai                                                                   |
 | `vscode/`          | stow             | VS Code configuration and keybindings                                                                        |
+| `bin/`             | stow             | Scripts in ~/.local/bin, for example timer.sh (Solidtime time entries)                                       |
 | `claude/`          | stow             | Claude Code configuration, hooks, statusline, `RTK.md`, `STYLE.md`                                           |
 | `opencode/`        | stow             | opencode configuration and rtk plugin                                                                        |
 | `icons/`           | stow             | Control Center menu bar icon                                                                                 |
