@@ -23,6 +23,7 @@ gwenview
 haruna
 intel-ucode
 kate
+kcalc
 kde-gtk-config
 kdeplasma-addons
 kscreen
@@ -53,6 +54,7 @@ pipewire-pulse
 plasma-desktop
 plasma-nm
 plasma-pa
+plasma-systemmonitor
 plymouth
 powerdevil
 python-dbus

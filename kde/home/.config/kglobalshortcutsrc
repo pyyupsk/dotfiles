@@ -327,6 +327,9 @@ _launch=Alt+E
 [services][org.kde.krunner.desktop]
 _launch=Search\tAlt+F2
 
+[services][org.kde.plasma-systemmonitor.desktop]
+_launch=Ctrl+Shift+Esc\tMeta+Esc
+
 [services][org.kde.spectacle.desktop]
 FullScreenScreenShot=Print\tShift+Print
 RectangularRegionScreenShot=Meta+Shift+S\tMeta+Shift+Print
