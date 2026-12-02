@@ -24,7 +24,7 @@ This step does the following:
 
 1. It installs every package in `packages/pacman.txt` and `packages/aur.txt`. If paru is missing, it builds paru first.
 2. It links the dotfiles into your home folder with stow, and makes zsh your login shell.
-3. It copies the boot splash and the login screen to the system. It also adds `quiet splash` to the boot options and enables the system services.
+3. It copies the boot splash and the login screen to the system. It also adds `quiet splash` to the boot options and enables the system services and creates a 16 GB `/swapfile` that the system uses after zram is full.
 4. It downloads SF Pro from Apple and the Golden Gate wallpaper.
 
 Then reboot:
@@ -99,7 +99,7 @@ The script cannot do these steps, because they need a login, a secret or a choic
 3. Log in to 1Password, Helium, Vesktop, Spotify and T3 Code.
 4. In Helium, open Settings, then Privacy and security, then Security. Turn off "Use secure DNS". If secure DNS stays on, Helium skips Tailscale DNS and `.ts.net` addresses do not open.
 5. In Spotify, open the Marketplace tab and install the theme you use.
-6. Open System Settings, then Display & Monitor. Set the refresh rate to 75 Hz. The settings snapshot does not store the monitor, because that file holds the monitor serial number.
+6. Open System Settings, then Display & Monitor. Set the highest refresh rate the monitor and cable support (144 Hz on the Dahua over HDMI). The settings snapshot does not store the monitor, because that file holds the monitor serial number.
 
 ## On a different machine
 
