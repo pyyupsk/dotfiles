@@ -3,9 +3,7 @@
   "instructions": [
     "~/dotfiles/claude/.claude/RTK.md",
     "~/dotfiles/claude/.claude/STYLE.md",
-    "~/brain/AGENTS.md",
-    "~/brain/now.md",
-    "~/brain/dates.md"
+    "~/brain/AGENTS.md"
   ],
   "plugins": [
     "@dietrichgebert/ponytail"
