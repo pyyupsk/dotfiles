@@ -77,7 +77,7 @@
     "https://schemastore.azurewebsites.net/": true,
     "https://spec.openapis.org/": true,
     "https://ui.shadcn.com/schema.json": true,
-    "https://www.schemastore.org/": true
+    "https://www.schemastore.org/": true,
   },
   "workbench.editorAssociations": {
     "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.qrc": "default",
@@ -85,4 +85,27 @@
   "[markdown]": {
     "editor.defaultFormatter": "yzhang.markdown-all-in-one",
   },
+  "workbench.settings.applyToAllProfiles": [
+    "workbench.colorTheme",
+    "workbench.iconTheme",
+    "window.zoomLevel",
+    "workbench.sideBar.location",
+    "workbench.activityBar.compact",
+    "workbench.editor.showTabs",
+    "workbench.layoutControl.enabled",
+    "workbench.tree.enableStickyScroll",
+    "workbench.tree.renderIndentGuides",
+    "workbench.tree.indent",
+    "workbench.tips.enabled",
+    "workbench.startupEditor",
+    "editor.fontFamily",
+    "editor.fontSize",
+    "editor.fontLigatures",
+    "editor.lineHeight",
+    "editor.minimap.renderCharacters",
+    "editor.formatOnSave",
+    "custom-ui-style.font.sansSerif",
+    "custom-ui-style.stylesheet",
+  ],
+  "js/ts.experimental.useTsgo": true,
 }
