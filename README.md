@@ -96,4 +96,6 @@ Claude Code, Codex, opencode and Antigravity get the same setup.
 - rtk: each agent calls `rtk hook <agent>`. opencode has no command hooks, so it calls it from a plugin.
 - Codex skips new or changed hooks until you trust them with `/hooks`.
 
+Claude Code, Codex and Antigravity use the AI gateway from `~/.zshrc.local`. opencode is the personal agent and keeps its own providers.
+
 These files stay out of the repo on purpose: sessions, credentials and caches in `~/.claude`, and `cli.json` and `service.json` in `~/.config/opencode`. `service.json` holds a password.

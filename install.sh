@@ -52,6 +52,9 @@ step_stow() {
   done
   for skill in "$DOT"/codex/.codex/skills/*; do ln -sfnT "$skill" ~/.codex/skills/"${skill##*/}"; done
   [[ -f ~/.codex/config.toml ]] || install -m 600 "$DOT/codex/.codex/config.toml.example" ~/.codex/config.toml
+  mkdir -p ~/.gemini/antigravity-cli
+  [[ -f ~/.gemini/antigravity-cli/settings.json ]] ||
+    install -m 600 "$DOT/antigravity/.gemini/antigravity-cli/settings.json.example" ~/.gemini/antigravity-cli/settings.json
   [[ -f ~/.zshrc.local ]] || install -m 600 "$DOT/zsh/.zshrc.local.example" ~/.zshrc.local
   [[ "$(getent passwd "$USER" | cut -d: -f7)" == /usr/bin/zsh ]] || chsh -s /usr/bin/zsh
 }
