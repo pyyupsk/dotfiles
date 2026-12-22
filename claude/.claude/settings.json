@@ -61,7 +61,8 @@
     "simple-english@simple-english": true,
     "watch@claude-video": true,
     "claude-code-setup@claude-plugins-official": true,
-    "humanizer@humanizer": true
+    "humanizer@humanizer": true,
+    "polar@polar": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -86,6 +87,12 @@
       "source": {
         "source": "github",
         "repo": "blader/humanizer"
+      }
+    },
+    "polar": {
+      "source": {
+        "source": "github",
+        "repo": "polarsource/agent-toolkit"
       }
     }
   },
