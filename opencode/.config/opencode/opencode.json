@@ -26,7 +26,7 @@
       "effect": "allow"
     }
   ],
-  "model": "opencode-go/deepseek-v4.1-flash",
+  "model": "opencode/flint-v1.1-free",
   "agents": {
     "title": {
       "model": "opencode/mimo-v2.6-flash-free"
