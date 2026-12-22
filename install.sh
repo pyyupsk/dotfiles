@@ -44,13 +44,12 @@ step_stow() {
   (cd "$DOT" && stow --no-folding zsh git mise opencode ssh agents claude codex antigravity alacritty \
     icons fontconfig vscode bin easyeffects)
   # Codex skips a symlinked SKILL.md, so link each skill folder whole
-  mkdir -p ~/.agents/skills ~/.claude/skills ~/.codex/skills
+  mkdir -p ~/.agents/skills ~/.claude/skills
   local skill
   for skill in "$DOT"/agents/.agents/skills/*; do
     ln -sfnT "$skill" ~/.agents/skills/"${skill##*/}"
     ln -sfnT "$skill" ~/.claude/skills/"${skill##*/}"
   done
-  for skill in "$DOT"/codex/.codex/skills/*; do ln -sfnT "$skill" ~/.codex/skills/"${skill##*/}"; done
   [[ -f ~/.codex/config.toml ]] || install -m 600 "$DOT/codex/.codex/config.toml.example" ~/.codex/config.toml
   mkdir -p ~/.gemini/antigravity-cli
   [[ -f ~/.gemini/antigravity-cli/settings.json ]] ||
