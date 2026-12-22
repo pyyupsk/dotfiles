@@ -1,5 +1,16 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"$HOME\"/.claude/RTK.md \"$HOME\"/.claude/STYLE.md \"$HOME\"/.agents/RULES.md \"$HOME\"/brain/AGENTS.md \"$HOME\"/.claude/plugins/marketplaces/simple-english/prompts/system-prompt.md",
+            "additionalContextLimit": 0
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Bash",

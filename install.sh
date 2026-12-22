@@ -40,14 +40,17 @@ step_packages() {
 
 step_stow() {
   say "Link dotfiles into \$HOME"
-  mkdir -p ~/.claude ~/.codex ~/.gemini/config ~/.config/opencode ~/.local/share/icons
-  (cd "$DOT" && stow --no-folding zsh git mise opencode ssh claude codex antigravity alacritty \
+  mkdir -p ~/.agents ~/.claude ~/.codex ~/.gemini/config ~/.config/opencode ~/.config/systemd/user ~/.local/bin ~/.local/share/icons
+  (cd "$DOT" && stow --no-folding zsh git mise opencode ssh agents claude codex antigravity alacritty \
     icons fontconfig vscode bin easyeffects)
   # Codex skips a symlinked SKILL.md, so link each skill folder whole
-  mkdir -p ~/.codex/skills ~/.gemini/config/skills
+  mkdir -p ~/.agents/skills ~/.claude/skills ~/.codex/skills
   local skill
+  for skill in "$DOT"/agents/.agents/skills/*; do
+    ln -sfnT "$skill" ~/.agents/skills/"${skill##*/}"
+    ln -sfnT "$skill" ~/.claude/skills/"${skill##*/}"
+  done
   for skill in "$DOT"/codex/.codex/skills/*; do ln -sfnT "$skill" ~/.codex/skills/"${skill##*/}"; done
-  for skill in "$DOT"/antigravity/.gemini/config/skills/*; do ln -sfnT "$skill" ~/.gemini/config/skills/"${skill##*/}"; done
   [[ -f ~/.codex/config.toml ]] || install -m 600 "$DOT/codex/.codex/config.toml.example" ~/.codex/config.toml
   [[ -f ~/.zshrc.local ]] || install -m 600 "$DOT/zsh/.zshrc.local.example" ~/.zshrc.local
   [[ "$(getent passwd "$USER" | cut -d: -f7)" == /usr/bin/zsh ]] || chsh -s /usr/bin/zsh
@@ -191,11 +194,25 @@ step_apps() {
   mise install
   mise exec -- uv tool install -p 3.13 serena-agent 2>/dev/null || true
   command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
-  ~/.local/bin/claude mcp get serena >/dev/null 2>&1 ||
-    ~/.local/bin/claude mcp add -s user serena -- serena start-mcp-server --context claude-code --project-from-cwd
+  local serena=~/.local/bin/serena
+  ~/.local/bin/claude mcp get serena >/dev/null 2>&1 || ~/.local/bin/claude mcp add -s user serena -- \
+    "$serena" start-mcp-server --context claude-code --project-from-cwd --open-web-dashboard False
+  ~/.local/bin/claude mcp get chrome-devtools >/dev/null 2>&1 ||
+    ~/.local/bin/claude mcp add -s user chrome-devtools -- ~/.local/bin/chrome-devtools-helium
+  systemctl --user enable --now helium-headless.service
   [[ -x ~/.opencode/bin/opencode ]] || curl -fsSL https://opencode.ai/v2/install | bash
   [[ -x ~/.local/bin/codex ]] || curl -fsSL https://chatgpt.com/codex/install.sh | sh
   [[ -x ~/.local/bin/agy ]] || curl -fsSL https://antigravity.google/cli/install.sh | bash
+
+  say "Agent plugins: ponytail and simple-english (then trust the Codex hooks with /hooks)"
+  local plugin repo
+  for plugin in ponytail:DietrichGebert/ponytail simple-english:AminBlg/SimpleEnglish; do
+    repo=${plugin#*:} plugin=${plugin%:*}
+    ~/.local/bin/claude plugin marketplace add "$repo"
+    ~/.local/bin/claude plugin install "$plugin@$plugin"
+    ~/.local/bin/codex plugin add "$plugin@$plugin"
+    ~/.local/bin/agy plugin install "$HOME/.claude/plugins/marketplaces/$plugin"
+  done
 
   say "VS Code extensions (Custom UI Style must write to /usr/share/code)"
   sudo chown -R "$USER" /usr/share/code
@@ -239,7 +256,7 @@ step_check() {
   }
   no_missing_packages() { ! pacman -T $(cat "$DOT"/packages/*.txt) | grep -q .; }
   stow_clean() {
-    (cd "$DOT" && stow -n -v --no-folding zsh git mise opencode ssh claude codex antigravity alacritty \
+    (cd "$DOT" && stow -n -v --no-folding zsh git mise opencode ssh agents claude codex antigravity alacritty \
       icons fontconfig vscode bin easyeffects 2>&1) | grep -qv -e '^WARNING' -e '^$' && return 1 || return 0
   }
   apps_hidden() {

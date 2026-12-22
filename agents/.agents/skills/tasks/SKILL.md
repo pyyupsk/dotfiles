@@ -1,6 +1,6 @@
 ---
 name: tasks
-description: Show the current task list in the fixed Thai status format. Use when the user invokes /tasks.
+description: Show the current task list in the fixed Thai status format. Use when the user invokes /tasks or $tasks.
 ---
 Reply in exactly this format and nothing else:
 

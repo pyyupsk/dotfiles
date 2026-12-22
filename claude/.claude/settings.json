@@ -59,10 +59,8 @@
     "ponytail@ponytail": true,
     "typescript-lsp@claude-plugins-official": true,
     "simple-english@simple-english": true,
-    "watch@claude-video": true,
     "claude-code-setup@claude-plugins-official": true,
-    "humanizer@humanizer": true,
-    "polar@polar": true
+    "humanizer@humanizer": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -77,22 +75,10 @@
         "repo": "AminBlg/SimpleEnglish"
       }
     },
-    "claude-video": {
-      "source": {
-        "source": "github",
-        "repo": "bradautomates/claude-video"
-      }
-    },
     "humanizer": {
       "source": {
         "source": "github",
         "repo": "blader/humanizer"
-      }
-    },
-    "polar": {
-      "source": {
-        "source": "github",
-        "repo": "polarsource/agent-toolkit"
       }
     }
   },

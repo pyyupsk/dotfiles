@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -eu
+
+desktop="${XDG_CONFIG_HOME:-$HOME/.config}/net.imput.helium/DevToolsActivePort"
+headless="$HOME/.local/share/helium-headless/DevToolsActivePort"
+
+connect_browser() {
+  local -a endpoint
+  [[ -r "$1" ]] && mapfile -t endpoint < "$1" || return 1
+  [[ ${endpoint[0]:-} =~ ^[0-9]+$ && ${endpoint[1]:-} == /devtools/browser/* ]] || return 1
+  ( : >"/dev/tcp/127.0.0.1/${endpoint[0]}" ) 2>/dev/null || return 1
+  exec npx --yes chrome-devtools-mcp@1.15.0 \
+    --wsEndpoint "ws://127.0.0.1:${endpoint[0]}${endpoint[1]}" \
+    --no-usageStatistics --no-performance-crux
+}
+
+connect_browser "$desktop" || true
+for attempt in {1..20}; do
+  connect_browser "$headless" || sleep 0.5
+done
+echo 'Helium unavailable. Check systemctl --user status helium-headless.' >&2
+exit 1

@@ -28,10 +28,11 @@ Folders of three kinds live here. Stow packages are linked into `$HOME`. Copied 
 | `fontconfig/`      | stow             | SF Pro for the UI, Noto Sans Thai for Thai                                                                   |
 | `vscode/`          | stow             | VS Code configuration and keybindings                                                                        |
 | `bin/`             | stow             | Scripts in ~/.local/bin, for example timer.sh (Solidtime time entries)                                       |
+| `agents/`          | stow             | Shared by all agents: `RULES.md`, the `/tasks` skill, the browser MCP script and its service                 |
 | `claude/`          | stow             | Claude Code configuration, hooks, statusline, `RTK.md`, `STYLE.md`                                           |
 | `opencode/`        | stow             | opencode configuration and rtk plugin                                                                        |
 | `codex/`           | stow             | Codex rules, hooks, skills and `config.toml.example`                                                         |
-| `antigravity/`     | stow             | Antigravity rules, MCP servers, skills and rtk plugin                                                        |
+| `antigravity/`     | stow             | Antigravity rules, MCP servers and rtk hook                                                                  |
 | `icons/`           | stow             | Control Center menu bar icon                                                                                 |
 | `kde/`             | copied           | Snapshot of the KDE configuration, `save.sh`, `apply.sh`, and `hidden-apps.txt` (apps hidden from Launchpad) |
 | `plasma-packages/` | copied           | KWin scripts, KWin effect, login splash, menu bar clock, Control Center PKGBUILD                             |
@@ -87,8 +88,12 @@ Files in `zsh/.zshrc.d/` load in name order.
 | `85-p10k-theme.zsh` | macOS colors for the prompt                       |
 | `90-syntax.zsh`     | Syntax highlighting in macOS colors (loads last)  |
 
-## claude and opencode
+## Coding agents
 
-Both tools read the same rules: `claude/.claude/RTK.md` and `STYLE.md`. Claude reads them through `@` imports in `CLAUDE.md`. opencode does not follow `@` imports, so `instructions` in `opencode.json` lists the files.
+Claude Code, Codex, opencode and Antigravity get the same setup.
+
+- Rules: `claude/.claude/RTK.md`, `STYLE.md`, `agents/.agents/RULES.md`, `~/brain/AGENTS.md` and the simple-english system prompt. Antigravity also imports the ponytail `AGENTS.md`. Claude and Antigravity use `@` imports, opencode lists the files in `instructions`, and Codex prints them from a `SessionStart` hook.
+- rtk: each agent calls `rtk hook <agent>`. opencode has no command hooks, so it calls it from a plugin.
+- Codex skips new or changed hooks until you trust them with `/hooks`.
 
 These files stay out of the repo on purpose: sessions, credentials and caches in `~/.claude`, and `cli.json` and `service.json` in `~/.config/opencode`. `service.json` holds a password.

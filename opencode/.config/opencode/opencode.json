@@ -3,7 +3,9 @@
   "instructions": [
     "~/dotfiles/claude/.claude/RTK.md",
     "~/dotfiles/claude/.claude/STYLE.md",
-    "~/brain/AGENTS.md"
+    "~/brain/AGENTS.md",
+    "~/.agents/RULES.md",
+    "~/.claude/plugins/marketplaces/simple-english/prompts/system-prompt.md"
   ],
   "plugins": [
     "@dietrichgebert/ponytail"
@@ -42,13 +44,20 @@
       "serena": {
         "type": "local",
         "command": [
-          "serena",
+          "/home/pyyupsk/.local/bin/serena",
           "start-mcp-server",
-          "--project-from-cwd",
           "--context",
           "agent",
+          "--project-from-cwd",
           "--open-web-dashboard",
           "False"
+        ],
+        "disabled": false
+      },
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "/home/pyyupsk/.local/bin/chrome-devtools-helium"
         ],
         "disabled": false
       }
