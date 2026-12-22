@@ -1,0 +1,43 @@
+# Copy to ~/.codex/config.toml. Set your gateway host. The key stays in ~/.zshrc.local.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "low"
+model_provider = "clip"
+
+[model_providers.clip]
+name = "CLIProxyAPI"
+base_url = "https://YOUR-HOST/v1"
+env_key = "OPENAI_API_KEY"
+wire_api = "responses"
+
+[mcp_servers.serena]
+command = "/home/pyyupsk/.local/bin/serena"
+args = ["start-mcp-server", "--context", "codex", "--agent-interface", "tools", "--project-from-cwd", "--open-web-dashboard", "False"]
+
+[mcp_servers.chrome-devtools]
+command = "/home/pyyupsk/.local/bin/chrome-devtools-helium"
+
+[mcp_servers.computer_use]
+command = "openbot-mcp"
+enabled = false
+
+[marketplaces.ponytail]
+source_type = "local"
+source = "/home/pyyupsk/.claude/plugins/marketplaces/ponytail"
+
+[marketplaces.simple-english]
+source_type = "local"
+source = "/home/pyyupsk/.claude/plugins/marketplaces/simple-english"
+
+[marketplaces.claude-video]
+source_type = "local"
+source = "/home/pyyupsk/.claude/plugins/marketplaces/claude-video"
+
+[plugins."ponytail@ponytail"]
+enabled = true
+
+[plugins."simple-english@simple-english"]
+enabled = true
+
+[plugins."watch@claude-video"]
+enabled = true
+

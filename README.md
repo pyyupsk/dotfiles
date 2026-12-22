@@ -4,12 +4,12 @@ Configuration for an Arch Linux machine with KDE Plasma 6 that looks and works l
 
 ![Desktop with the menu bar and the Dock](docs/screenshots/desktop.webp)
 
-| | |
-| --- | --- |
-| ![Dolphin as Finder](docs/screenshots/finder.webp) | ![Launchpad](docs/screenshots/launchpad.webp) |
-| ![Alacritty](docs/screenshots/terminal.webp) | ![Control Center](docs/screenshots/control-center.webp) |
-| ![Login screen](docs/screenshots/login.webp) | ![Lock screen](docs/screenshots/lock.webp) |
-| ![Restart alert](docs/screenshots/restart.webp) | |
+|                                                    |                                                         |
+| -------------------------------------------------- | ------------------------------------------------------- |
+| ![Dolphin as Finder](docs/screenshots/finder.webp) | ![Launchpad](docs/screenshots/launchpad.webp)           |
+| ![Alacritty](docs/screenshots/terminal.webp)       | ![Control Center](docs/screenshots/control-center.webp) |
+| ![Login screen](docs/screenshots/login.webp)       | ![Lock screen](docs/screenshots/lock.webp)              |
+| ![Restart alert](docs/screenshots/restart.webp)    |                                                         |
 
 - To set up a new machine, read [docs/install.md](docs/install.md).
 - To learn which file controls which part of the desktop, read [docs/desktop.md](docs/desktop.md).
@@ -30,6 +30,8 @@ Folders of three kinds live here. Stow packages are linked into `$HOME`. Copied 
 | `bin/`             | stow             | Scripts in ~/.local/bin, for example timer.sh (Solidtime time entries)                                       |
 | `claude/`          | stow             | Claude Code configuration, hooks, statusline, `RTK.md`, `STYLE.md`                                           |
 | `opencode/`        | stow             | opencode configuration and rtk plugin                                                                        |
+| `codex/`           | stow             | Codex rules, hooks, skills and `config.toml.example`                                                         |
+| `antigravity/`     | stow             | Antigravity rules, MCP servers, skills and rtk plugin                                                        |
 | `icons/`           | stow             | Control Center menu bar icon                                                                                 |
 | `kde/`             | copied           | Snapshot of the KDE configuration, `save.sh`, `apply.sh`, and `hidden-apps.txt` (apps hidden from Launchpad) |
 | `plasma-packages/` | copied           | KWin scripts, KWin effect, login splash, menu bar clock, Control Center PKGBUILD                             |
@@ -62,6 +64,7 @@ stow -n -v --no-folding zsh   # dry run
 Secrets never go into this repo.
 
 - `~/.zshrc.local` holds the AI gateway URL and key. It loads at the end of `.zshrc`. The template is `zsh/.zshrc.local.example`. Keep the file at mode 600.
+- `~/.codex/config.toml` holds the gateway host. It stays out of the repo. The template is `codex/.codex/config.toml.example`.
 - `.gitignore` blocks SSH keys, `.pem` and `.key` files and `.zshrc.local`.
 - Before you commit a new `kde/save.sh` snapshot, read the diff for secrets.
 

@@ -40,9 +40,15 @@ step_packages() {
 
 step_stow() {
   say "Link dotfiles into \$HOME"
-  mkdir -p ~/.claude ~/.config/opencode ~/.local/share/icons
-  (cd "$DOT" && stow --no-folding zsh git mise opencode ssh claude alacritty \
+  mkdir -p ~/.claude ~/.codex ~/.gemini/config ~/.config/opencode ~/.local/share/icons
+  (cd "$DOT" && stow --no-folding zsh git mise opencode ssh claude codex antigravity alacritty \
     icons fontconfig vscode bin easyeffects)
+  # Codex skips a symlinked SKILL.md, so link each skill folder whole
+  mkdir -p ~/.codex/skills ~/.gemini/config/skills
+  local skill
+  for skill in "$DOT"/codex/.codex/skills/*; do ln -sfnT "$skill" ~/.codex/skills/"${skill##*/}"; done
+  for skill in "$DOT"/antigravity/.gemini/config/skills/*; do ln -sfnT "$skill" ~/.gemini/config/skills/"${skill##*/}"; done
+  [[ -f ~/.codex/config.toml ]] || install -m 600 "$DOT/codex/.codex/config.toml.example" ~/.codex/config.toml
   [[ -f ~/.zshrc.local ]] || install -m 600 "$DOT/zsh/.zshrc.local.example" ~/.zshrc.local
   [[ "$(getent passwd "$USER" | cut -d: -f7)" == /usr/bin/zsh ]] || chsh -s /usr/bin/zsh
 }
@@ -188,6 +194,8 @@ step_apps() {
   ~/.local/bin/claude mcp get serena >/dev/null 2>&1 ||
     ~/.local/bin/claude mcp add -s user serena -- serena start-mcp-server --context claude-code --project-from-cwd
   [[ -x ~/.opencode/bin/opencode ]] || curl -fsSL https://opencode.ai/v2/install | bash
+  [[ -x ~/.local/bin/codex ]] || curl -fsSL https://chatgpt.com/codex/install.sh | sh
+  [[ -x ~/.local/bin/agy ]] || curl -fsSL https://antigravity.google/cli/install.sh | bash
 
   say "VS Code extensions (Custom UI Style must write to /usr/share/code)"
   sudo chown -R "$USER" /usr/share/code
@@ -231,7 +239,7 @@ step_check() {
   }
   no_missing_packages() { ! pacman -T $(cat "$DOT"/packages/*.txt) | grep -q .; }
   stow_clean() {
-    (cd "$DOT" && stow -n -v --no-folding zsh git mise opencode ssh claude alacritty \
+    (cd "$DOT" && stow -n -v --no-folding zsh git mise opencode ssh claude codex antigravity alacritty \
       icons fontconfig vscode bin easyeffects 2>&1) | grep -qv -e '^WARNING' -e '^$' && return 1 || return 0
   }
   apps_hidden() {
@@ -249,7 +257,7 @@ step_check() {
     done < <(cd "$DOT/kde/home" && find . -type f -print0)
   }
   has_apps() {
-    command -v claude && command -v serena && command -v spicetify &&
+    command -v claude && command -v codex && command -v agy && command -v serena && command -v spicetify &&
       [[ -x ~/.opencode/bin/opencode && -x ~/Applications/T3-Code.AppImage ]]
   }
 

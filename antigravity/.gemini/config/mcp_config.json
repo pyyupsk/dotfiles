@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "/home/pyyupsk/.local/bin/chrome-devtools-helium",
+      "disabled": false
+    },
+    "serena": {
+      "args": [
+        "start-mcp-server",
+        "--context",
+        "antigravity",
+        "--project-from-cwd",
+        "--open-web-dashboard",
+        "False"
+      ],
+      "command": "/home/pyyupsk/.local/bin/serena",
+      "disabled": false
+    }
+  }
+}
