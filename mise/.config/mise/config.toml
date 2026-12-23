@@ -2,5 +2,4 @@
 bun = "latest"
 deno = "latest"
 node = "lts"
-rust = "stable"
 uv = "latest"
