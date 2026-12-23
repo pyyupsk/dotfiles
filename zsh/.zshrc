@@ -8,3 +8,6 @@ for module in ~/.zshrc.d/*.zsh; do
 done
 
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# bun completions
+[[ -s ~/.bun/_bun ]] && source ~/.bun/_bun
