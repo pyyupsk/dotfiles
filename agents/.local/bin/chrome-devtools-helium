@@ -9,6 +9,8 @@ connect_browser() {
   [[ -r "$1" ]] && mapfile -t endpoint < "$1" || return 1
   [[ ${endpoint[0]:-} =~ ^[0-9]+$ && ${endpoint[1]:-} == /devtools/browser/* ]] || return 1
   ( : >"/dev/tcp/127.0.0.1/${endpoint[0]}" ) 2>/dev/null || return 1
+  # A repo whose devEngines requires bun makes npx fail.
+  cd /tmp
   exec npx --yes chrome-devtools-mcp@1.15.0 \
     --wsEndpoint "ws://127.0.0.1:${endpoint[0]}${endpoint[1]}" \
     --no-usageStatistics --no-performance-crux
