@@ -3,6 +3,8 @@ Description=Headless Helium for local DevTools MCP
 
 [Service]
 UnsetEnvironment=DISPLAY WAYLAND_DISPLAY XAUTHORITY LD_LIBRARY_PATH
+# Session bus access starts xdg-desktop-portal before Plasma, which breaks file and screen pickers.
+Environment=DBUS_SESSION_BUS_ADDRESS=disabled:
 UMask=0077
 ExecStart=/opt/helium-browser-bin/helium --headless --user-data-dir=%h/.local/share/helium-headless --remote-debugging-address=127.0.0.1 --remote-debugging-port=0 --no-first-run --no-default-browser-check about:blank
 Restart=always
