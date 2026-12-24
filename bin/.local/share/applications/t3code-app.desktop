@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=T3 Code
+Comment=T3 Code desktop (home ~/.t3code-app, service keeps ~/.t3)
+Exec=/home/pyyupsk/.local/bin/t3-sync-providers env T3CODE_HOME=/home/pyyupsk/.t3code-app /home/pyyupsk/Applications/T3-Code.AppImage %U
+Icon=/home/pyyupsk/.local/share/icons/com.t3tools.T3Code.desktop.png
+StartupWMClass=com.t3tools.T3Code
+Categories=Development;
+Terminal=false

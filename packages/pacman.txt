@@ -22,6 +22,7 @@ git
 gwenview
 haruna
 intel-ucode
+jq
 kate
 kcalc
 kde-gtk-config

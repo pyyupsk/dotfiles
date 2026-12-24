@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Copy provider settings and keys from the T3 service home to the desktop app home,
+# then run the given command. A failed sync never blocks the command.
+src="${T3_SYNC_SRC:-$HOME/.t3}/userdata"
+dst="${T3_SYNC_DST:-$HOME/.t3code-app}/userdata"
+
+sync_providers() (
+  set -e
+  umask 077
+  tmp=$(mktemp "$dst/settings.json.XXXXXX")
+  trap 'rm -f "$tmp"' EXIT
+  jq -e --slurpfile s "$src/settings.json" \
+    '.providerInstances = ($s[0].providerInstances // error("no providerInstances in source"))' \
+    "$dst/settings.json" > "$tmp"
+  for f in "$src"/secrets/provider-{env,config}-*.bin; do
+    [ -e "$f" ] || continue
+    cmp -s "$f" "$dst/secrets/${f##*/}" || install -m 600 "$f" "$dst/secrets/"
+  done
+  cmp -s <(jq -S . "$tmp") <(jq -S . "$dst/settings.json") || mv "$tmp" "$dst/settings.json"
+)
+
+sync_providers
+status=$?
+[ $status -eq 0 ] || echo "t3-sync-providers: sync failed, app settings kept" >&2
+[ $# -eq 0 ] && exit $status
+exec "$@"
