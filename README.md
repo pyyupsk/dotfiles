@@ -27,7 +27,7 @@ Folders of three kinds live here. Stow packages are linked into `$HOME`. Copied 
 | `alacritty/`       | stow             | Terminal look, Shift+Enter for Claude Code                                                                   |
 | `fontconfig/`      | stow             | SF Pro for the UI, Noto Sans Thai for Thai                                                                   |
 | `vscode/`          | stow             | VS Code configuration and keybindings                                                                        |
-| `bin/`             | stow             | Scripts in ~/.local/bin (timer.sh, t3-sync-providers) and the T3 Code app launcher                           |
+| `bin/`             | stow             | Scripts in ~/.local/bin (timer.sh, t3-sync-providers), the T3 Code launcher and its service drop-in          |
 | `agents/`          | stow             | Shared by all agents: `RULES.md`, the `tasks` skill, the browser MCP script and its service                  |
 | `claude/`          | stow             | Claude Code configuration, hooks, statusline, `RTK.md`, `STYLE.md`                                           |
 | `opencode/`        | stow             | opencode configuration and rtk plugin                                                                        |

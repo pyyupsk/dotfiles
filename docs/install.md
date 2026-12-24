@@ -97,9 +97,10 @@ The script cannot do these steps, because they need a login, a secret or a choic
 1. Fill in `~/.zshrc.local` with the AI gateway URL and key. The template is `zsh/.zshrc.local.example`. Never commit this file.
 2. Run `sudo tailscale up` and log in to Tailscale.
 3. Log in to 1Password, Helium, Vesktop, Spotify and T3 Code.
-4. In Helium, open Settings, then Privacy and security, then Security. Turn off "Use secure DNS". If secure DNS stays on, Helium skips Tailscale DNS and `.ts.net` addresses do not open.
-5. In Spotify, open the Marketplace tab and install the theme you use.
-6. Open System Settings, then Display & Monitor. Set the highest refresh rate the monitor and cable support (144 Hz on the Dahua over HDMI). The settings snapshot does not store the monitor, because that file holds the monitor serial number.
+4. Open T3 Code once from its launcher, so that the app installs the `t3` command. Then run `t3 up --connect --base-dir ~/.t3`. It writes and starts `t3code.service`, which keeps the server on for your phone.
+5. In Helium, open Settings, then Privacy and security, then Security. Turn off "Use secure DNS". If secure DNS stays on, Helium skips Tailscale DNS and `.ts.net` addresses do not open.
+6. In Spotify, open the Marketplace tab and install the theme you use.
+7. Open System Settings, then Display & Monitor. Set the highest refresh rate the monitor and cable support (144 Hz on the Dahua over HDMI). The settings snapshot does not store the monitor, because that file holds the monitor serial number.
 
 ## On a different machine
 
