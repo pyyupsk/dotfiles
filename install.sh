@@ -17,7 +17,8 @@ PCC_COMMIT=3f48fc3  # the upstream commit this setup was built and tested on
 WALLPAPER_URL=https://media.512pixels.net/downloads/macos-wallpapers-6k/27-Golden-Gate-Dark.png
 SF_PRO_URL=https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg
 VSCODE_EXTENSIONS=(subframe7536.custom-ui-style miguelsolorio.symbols beardedbear.beardedtheme
-  editorconfig.editorconfig codezombiech.gitignore yzhang.markdown-all-in-one)
+  editorconfig.editorconfig codezombiech.gitignore yzhang.markdown-all-in-one
+  sonarsource.sonarlint-vscode)
 
 say() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 pause() { read -rp "    $* Press Enter when done. "; }
