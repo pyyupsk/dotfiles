@@ -108,4 +108,15 @@
     "custom-ui-style.stylesheet",
   ],
   "js/ts.experimental.useTsgo": true,
+  "sonarlint.standaloneEnabledLanguages": [
+    "CSS",
+    "HTML",
+    "JS",
+    "JSON",
+    "PYTHON",
+    "SECRETS",
+    "TS",
+    "XML",
+    "YAML"
+  ],
 }
