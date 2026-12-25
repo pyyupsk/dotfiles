@@ -59,7 +59,8 @@
     "typescript-lsp@claude-plugins-official": true,
     "simple-english@simple-english": true,
     "claude-code-setup@claude-plugins-official": true,
-    "humanizer@humanizer": true
+    "humanizer@humanizer": true,
+    "fewer-pixels@fewer-pixels": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -79,8 +80,15 @@
         "source": "github",
         "repo": "blader/humanizer"
       }
+    },
+    "fewer-pixels": {
+      "source": {
+        "source": "github",
+        "repo": "pyyupsk/fewer-pixels"
+      }
     }
   },
+  "subagentPromptCacheTtl": "1h",
   "modelSettings": {
     "claude-sonnet-5": {
       "effortLevel": "medium"
@@ -89,8 +97,7 @@
       "effortLevel": "high"
     }
   },
-  "theme": "dark",
-  "switchModelsOnFlag": true,
   "autoCompactWindow": 400000,
-  "subagentPromptCacheTtl": "1h"
+  "theme": "dark",
+  "switchModelsOnFlag": true
 }
