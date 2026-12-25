@@ -1,18 +1,33 @@
 #!/usr/bin/env bash
 set -eu
 
-desktop="${XDG_CONFIG_HOME:-$HOME/.config}/net.imput.helium/DevToolsActivePort"
-headless="$HOME/.local/share/helium-headless/DevToolsActivePort"
+version=1.17.0
+package="${XDG_DATA_HOME:-$HOME/.local/share}/chrome-devtools-mcp/$version"
+desktop="${XDG_CONFIG_HOME:-$HOME/.config}/net.imput.helium"
+headless="$HOME/.local/share/helium-headless"
+
+# A repo whose devEngines requires bun makes npm fail.
+cd /tmp
+# Installed once: npx keeps an extra 95 MB npm process for each session.
+[[ -x "$package/node_modules/.bin/chrome-devtools-mcp" ]] ||
+  npm install --silent --no-audit --no-fund --prefix "$package" "chrome-devtools-mcp@$version" >&2
 
 connect_browser() {
   local -a endpoint
-  [[ -r "$1" ]] && mapfile -t endpoint < "$1" || return 1
+  [[ -r "$1/DevToolsActivePort" ]] && mapfile -t endpoint < "$1/DevToolsActivePort" || return 1
   [[ ${endpoint[0]:-} =~ ^[0-9]+$ && ${endpoint[1]:-} == /devtools/browser/* ]] || return 1
   ( : >"/dev/tcp/127.0.0.1/${endpoint[0]}" ) 2>/dev/null || return 1
-  # A repo whose devEngines requires bun makes npx fail.
-  cd /tmp
-  exec npx --yes chrome-devtools-mcp@1.15.0 \
-    --wsEndpoint "ws://127.0.0.1:${endpoint[0]}${endpoint[1]}" \
+  # Screenshots of a background tab hang unless Helium started with this feature.
+  local lock background=()
+  lock=$(readlink "$1/SingletonLock" || true)
+  if grep -qs CDPScreenshotNewSurface "/proc/${lock##*-}/cmdline"; then
+    background=(--backgroundNewPages)
+  fi
+  # autoConnect reads the port again on each connect, so a Helium restart does not break the session.
+  exec "$package/node_modules/.bin/chrome-devtools-mcp" \
+    --autoConnect --userDataDir "$1" \
+    "${background[@]}" --categoryExtensions --redactNetworkHeaders \
+    --screenshotFormat webp --screenshotMaxWidth 1280 \
     --no-usageStatistics --no-performance-crux
 }
 
