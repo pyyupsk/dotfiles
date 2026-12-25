@@ -1,6 +1,7 @@
 # Copy to ~/.codex/config.toml. Set your gateway host. The key stays in ~/.zshrc.local.
 model = "gpt-6.2-sol"
 model_reasoning_effort = "low"
+model_auto_compact_token_limit = 300000
 model_provider = "clip"
 
 [model_providers.clip]
