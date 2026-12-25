@@ -4,6 +4,7 @@
 - For frontend design requests, read the approved references and relevant design skills before proposing a direction. Verify the result visually at desktop and mobile sizes before reporting it ready.
 - For sites that need the user's login (Instagram, Facebook, Shopee, Discord, Fastwork), use the devtools MCP connected to the user's Helium from the start. The T3 Code preview browser is not logged in. If a login wall appears, check which browser is connected before saying that the content is not accessible.
 - Before editing a config file, confirm which running app reads it (for example, the `~/.t3` service or the `~/.t3code-app` desktop app). Before design or flow work, confirm the output format if the request does not state it: still image, HTML demo or working code.
+- Before pushing code that deploys, run the same production build that CI or the host runs. If it fails, fix it first.
 - Before a production deploy, check the workflow permissions, the required environment variables and secrets, and the exact commit SHA. After the deploy, check the live behavior and report what was checked and what was not.
 
 # Token use
