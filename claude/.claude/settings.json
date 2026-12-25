@@ -90,5 +90,7 @@
     }
   },
   "theme": "dark",
-  "switchModelsOnFlag": true
+  "switchModelsOnFlag": true,
+  "autoCompactWindow": 400000,
+  "subagentPromptCacheTtl": "1h"
 }
