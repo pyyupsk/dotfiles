@@ -1,0 +1,121 @@
+{
+    "input": {
+        "blocklist": [],
+        "plugins_order": [
+            "equalizer#0",
+            "speex#0",
+            "limiter#0"
+        ],
+        "equalizer#0": {
+            "input-gain": 0.0,
+            "output-gain": 0.0,
+            "num-bands": 4,
+            "left": {
+                "band0": {
+                    "type": "Hi-pass",
+                    "mode": "RLC (BT)",
+                    "slope": "x2",
+                    "frequency": 80.0,
+                    "q": 0.707,
+                    "gain": 0.0,
+                    "mute": false,
+                    "solo": false,
+                    "width": 4.0
+                },
+                "band1": {
+                    "type": "Bell",
+                    "mode": "RLC (BT)",
+                    "slope": "x1",
+                    "frequency": 650.0,
+                    "q": 1.0,
+                    "gain": -4.0,
+                    "mute": false,
+                    "solo": false,
+                    "width": 4.0
+                },
+                "band2": {
+                    "type": "Bell",
+                    "mode": "RLC (BT)",
+                    "slope": "x1",
+                    "frequency": 1500.0,
+                    "q": 1.0,
+                    "gain": 3.0,
+                    "mute": false,
+                    "solo": false,
+                    "width": 4.0
+                },
+                "band3": {
+                    "type": "Bell",
+                    "mode": "RLC (BT)",
+                    "slope": "x1",
+                    "frequency": 3200.0,
+                    "q": 0.9,
+                    "gain": 4.0,
+                    "mute": false,
+                    "solo": false,
+                    "width": 4.0
+                }
+            },
+            "right": {
+                "band0": {
+                    "type": "Hi-pass",
+                    "mode": "RLC (BT)",
+                    "slope": "x2",
+                    "frequency": 80.0,
+                    "q": 0.707,
+                    "gain": 0.0,
+                    "mute": false,
+                    "solo": false,
+                    "width": 4.0
+                },
+                "band1": {
+                    "type": "Bell",
+                    "mode": "RLC (BT)",
+                    "slope": "x1",
+                    "frequency": 650.0,
+                    "q": 1.0,
+                    "gain": -4.0,
+                    "mute": false,
+                    "solo": false,
+                    "width": 4.0
+                },
+                "band2": {
+                    "type": "Bell",
+                    "mode": "RLC (BT)",
+                    "slope": "x1",
+                    "frequency": 1500.0,
+                    "q": 1.0,
+                    "gain": 3.0,
+                    "mute": false,
+                    "solo": false,
+                    "width": 4.0
+                },
+                "band3": {
+                    "type": "Bell",
+                    "mode": "RLC (BT)",
+                    "slope": "x1",
+                    "frequency": 3200.0,
+                    "q": 0.9,
+                    "gain": 4.0,
+                    "mute": false,
+                    "solo": false,
+                    "width": 4.0
+                }
+            }
+        },
+        "speex#0": {
+            "bypass": false,
+            "enable-denoise": true,
+            "noise-suppression": -12,
+            "enable-agc": false,
+            "enable-dereverb": false,
+            "enable-vad": false
+        },
+        "limiter#0": {
+            "bypass": false,
+            "input-gain": 18.0,
+            "threshold": -1.0,
+            "gain-boost": false
+        }
+    }
+}
