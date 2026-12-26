@@ -1,0 +1,6 @@
+{
+    "device": "alsa_input.usb-TTGK_Technology_Co._Ltd_Fosi_Audio_D2-00.mono-fallback",
+    "device-description": "Fosi Audio D2 Mono",
+    "device-profile": "Analog Input",
+    "preset-name": "Gate Mic"
+}
