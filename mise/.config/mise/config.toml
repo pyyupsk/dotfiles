@@ -1,5 +1,6 @@
 [tools]
 bun = "latest"
 deno = "latest"
+gitleaks = "latest"
 node = "lts"
 uv = "latest"
