@@ -9,13 +9,13 @@
         "equalizer#0": {
             "input-gain": 0.0,
             "output-gain": 0.0,
-            "num-bands": 4,
+            "num-bands": 5,
             "left": {
                 "band0": {
                     "type": "Hi-pass",
                     "mode": "RLC (BT)",
                     "slope": "x2",
-                    "frequency": 80.0,
+                    "frequency": 110.0,
                     "q": 0.707,
                     "gain": 0.0,
                     "mute": false,
@@ -51,6 +51,17 @@
                     "frequency": 3200.0,
                     "q": 0.9,
                     "gain": 4.0,
+                    "mute": false,
+                    "solo": false,
+                    "width": 4.0
+                },
+                "band4": {
+                    "type": "Lo-shelf",
+                    "mode": "RLC (BT)",
+                    "slope": "x1",
+                    "frequency": 250.0,
+                    "q": 0.707,
+                    "gain": -5.0,
                     "mute": false,
                     "solo": false,
                     "width": 4.0
@@ -61,7 +72,7 @@
                     "type": "Hi-pass",
                     "mode": "RLC (BT)",
                     "slope": "x2",
-                    "frequency": 80.0,
+                    "frequency": 110.0,
                     "q": 0.707,
                     "gain": 0.0,
                     "mute": false,
@@ -97,6 +108,17 @@
                     "frequency": 3200.0,
                     "q": 0.9,
                     "gain": 4.0,
+                    "mute": false,
+                    "solo": false,
+                    "width": 4.0
+                },
+                "band4": {
+                    "type": "Lo-shelf",
+                    "mode": "RLC (BT)",
+                    "slope": "x1",
+                    "frequency": 250.0,
+                    "q": 0.707,
+                    "gain": -5.0,
                     "mute": false,
                     "solo": false,
                     "width": 4.0
@@ -113,7 +135,7 @@
         },
         "limiter#0": {
             "bypass": false,
-            "input-gain": 18.0,
+            "input-gain": 10.0,
             "threshold": -1.0,
             "gain-boost": false
         }
