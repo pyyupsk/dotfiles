@@ -71,13 +71,14 @@
     "https://opencode.ai/config.json": true,
     "https://opencode.ai/tui.json": true,
     "https://r2.better-t-stack.dev/schema.json": true,
+    "https://raw.githubusercontent.com/DavidAnson/markdownlint/v0.42.2/schema/markdownlint-config-schema.json": true,
     "https://raw.githubusercontent.com/devcontainers/spec/": true,
     "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json": true,
     "https://raw.githubusercontent.com/microsoft/vscode/": true,
     "https://schemastore.azurewebsites.net/": true,
     "https://spec.openapis.org/": true,
     "https://ui.shadcn.com/schema.json": true,
-    "https://www.schemastore.org/": true,
+    "https://www.schemastore.org/": true
   },
   "workbench.editorAssociations": {
     "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.qrc": "default",
