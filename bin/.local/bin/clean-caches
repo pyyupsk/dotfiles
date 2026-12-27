@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Free disk space: empty the bun package cache and remove SonarLint temp folders older than a day.
+set -euo pipefail
+cache="${HOME:?}/.bun/install/cache"
+
+if pgrep -u "$UID" -f '^([^ ]*/)?bun (i|install|add|update|remove|create|x|ci)( |$)' >/dev/null; then
+  echo "bun cache: skipped, an install is running"
+elif [[ -e $cache/links ]]; then
+  echo "bun cache: skipped, projects link into it (bun global store)"
+elif [[ -d $cache ]]; then
+  rm -rf -- "$cache"
+  echo "bun cache: removed"
+fi
+
+find "$HOME/.cache" -maxdepth 4 -type d -name '.sonarlinttmp_*' -mtime +0 -prune -print -exec rm -rf -- {} +

@@ -1,0 +1,8 @@
+[Unit]
+Description=Clean the bun cache and old SonarLint temp folders
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/clean-caches
+Nice=19
+IOSchedulingClass=idle

@@ -1,0 +1,10 @@
+[Unit]
+Description=Clean caches every week
+
+[Timer]
+OnCalendar=Sun 12:00
+# Run at the next start if the computer was off.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

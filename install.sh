@@ -203,6 +203,7 @@ step_apps() {
   ~/.local/bin/claude mcp get chrome-devtools >/dev/null 2>&1 ||
     ~/.local/bin/claude mcp add -s user chrome-devtools -- ~/.local/bin/chrome-devtools-helium
   systemctl --user enable --now helium-headless.service
+  systemctl --user enable --now clean-caches.timer
   [[ -x ~/.opencode/bin/opencode ]] || curl -fsSL https://opencode.ai/v2/install | bash
   [[ -x ~/.local/bin/codex ]] || curl -fsSL https://chatgpt.com/codex/install.sh | sh
   [[ -x ~/.local/bin/agy ]] || curl -fsSL https://antigravity.google/cli/install.sh | bash
