@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up the stintlog database every day
+
+[Timer]
+OnCalendar=*-*-* 12:30
+# Run at the next start if the computer was off.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

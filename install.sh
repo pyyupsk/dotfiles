@@ -208,6 +208,16 @@ step_apps() {
   [[ -x ~/.local/bin/codex ]] || curl -fsSL https://chatgpt.com/codex/install.sh | sh
   [[ -x ~/.local/bin/agy ]] || curl -fsSL https://antigravity.google/cli/install.sh | bash
 
+  say "stintlog: times the AI sessions, and backs up its database every day"
+  local stintlog=~/work/pyyupsk/stintlog
+  [[ -d $stintlog ]] || git clone git@github.com:pyyupsk/stintlog.git "$stintlog"
+  (cd "$stintlog" && mise exec -- bun install && mise exec -- bun link)
+  mkdir -p ~/.config/opencode/plugins
+  ln -sfnT "$stintlog/cli/opencode.ts" ~/.config/opencode/plugins/stintlog.ts
+  systemctl --user daemon-reload
+  systemctl --user enable stintlog-away.service
+  systemctl --user enable --now stintlog-backup.timer
+
   say "Agent plugins: ponytail and simple-english (then trust the Codex hooks with /hooks)"
   local plugin repo
   for plugin in ponytail:DietrichGebert/ponytail simple-english:AminBlg/SimpleEnglish; do
@@ -282,6 +292,11 @@ step_check() {
       [[ -x ~/.opencode/bin/opencode && -x ~/Applications/T3-Code.AppImage ]]
   }
 
+  has_stintlog() {
+    [[ -x ~/.bun/bin/stintlog && -f ~/.config/stintlog/config.json && -e ~/.config/opencode/plugins/stintlog.ts ]] &&
+      systemctl --user is-enabled stintlog-away.service stintlog-backup.timer
+  }
+
   say "check (nothing is changed)"
   mark "packages"                no_missing_packages
   mark "stow links"              stow_clean
@@ -299,6 +314,7 @@ step_check() {
   mark "hidden apps"             apps_hidden
   mark "kde settings"            kde_same
   mark "apps"                    has_apps
+  mark "stintlog"                has_stintlog
 }
 
 run() {

@@ -1,0 +1,15 @@
+[Unit]
+Description=Tell stintlog when nobody is at the screen
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Environment=PATH=%h/.bun/bin:%h/.local/share/mise/installs/bun/latest/bin:/usr/local/bin:/usr/bin
+# A start means that somebody is here, also when the last session ended while away.
+ExecStartPre=-%h/.bun/bin/stintlog back
+ExecStart=/usr/bin/swayidle -w timeout 300 'stintlog away 300' resume 'stintlog back' before-sleep 'stintlog away' after-resume 'stintlog back'
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target

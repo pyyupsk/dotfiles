@@ -27,11 +27,11 @@ Folders of three kinds live here. Stow packages are linked into `$HOME`. Copied 
 | `alacritty/`       | stow             | Terminal look, Shift+Enter for Claude Code                                                                   |
 | `fontconfig/`      | stow             | SF Pro for the UI, Noto Sans Thai for Thai                                                                   |
 | `vscode/`          | stow             | VS Code configuration and keybindings                                                                        |
-| `bin/`             | stow             | Scripts in ~/.local/bin (timer.sh, t3-sync-providers, clean-caches and its weekly timer), the T3 Code launcher |
+| `bin/`             | stow             | Scripts in ~/.local/bin (timer.sh, t3-sync-providers, clean-caches and its weekly timer), the T3 Code launcher, the services that tell stintlog when you are away and back up its database |
 | `agents/`          | stow             | Shared by all agents: `RULES.md`, the `tasks` skill, the browser MCP script and its service                  |
 | `claude/`          | stow             | Claude Code configuration, hooks, statusline, `RTK.md`, `STYLE.md`                                           |
 | `opencode/`        | stow             | opencode configuration and rtk plugin                                                                        |
-| `codex/`           | stow             | Codex rules, hooks and `config.toml.example`                                                                 |
+| `codex/`           | stow             | Codex instructions, hooks, the rule that allows `stintlog task`, and `config.toml.example`                    |
 | `antigravity/`     | stow             | Antigravity rules, MCP servers and rtk hook                                                                  |
 | `icons/`           | stow             | Control Center menu bar icon                                                                                 |
 | `kde/`             | copied           | Snapshot of the KDE configuration, `save.sh`, `apply.sh`, and `hidden-apps.txt` (apps hidden from Launchpad) |
@@ -65,6 +65,7 @@ stow -n -v --no-folding zsh   # dry run
 Secrets never go into this repo.
 
 - `~/.zshrc.local` holds the AI gateway URL and key. It loads at the end of `.zshrc`. The template is `zsh/.zshrc.local.example`. Keep the file at mode 600.
+- `~/.config/stintlog/config.json` holds the token of the time tracker.
 - `~/.codex/config.toml` holds the gateway host. It stays out of the repo. The template is `codex/.codex/config.toml.example`.
 - `.gitignore` blocks SSH keys, `.pem` and `.key` files and `.zshrc.local`.
 - Before you commit a new `kde/save.sh` snapshot, read the diff for secrets.

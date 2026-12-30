@@ -1,0 +1,15 @@
+[Unit]
+Description=Back up the stintlog database
+# Three tries, for a start without a network.
+StartLimitIntervalSec=2h
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/work/pyyupsk/stintlog
+Environment=PATH=%h/.bun/bin:%h/.local/share/mise/installs/bun/latest/bin:%h/.local/share/mise/installs/node/lts/bin:/usr/local/bin:/usr/bin
+ExecStart=/usr/bin/env bun run db:backup %h/backups/stintlog
+ExecStopPost=/bin/sh -c '[ "$SERVICE_RESULT" = success ] || notify-send -u critical "stintlog backup failed" "See: journalctl --user -u stintlog-backup"'
+Restart=on-failure
+RestartSec=10min
+Nice=19

@@ -67,7 +67,7 @@ The `plasma` step installs the KWin scripts, the login splash, the menu bar cloc
 
 The `boot` step installs the rEFInd boot picker and makes it the first boot entry. It draws the theme from the wallpaper, the theme icons and SF Pro, so it runs after those steps. If Secure Boot keys from sbctl exist, it signs rEFInd. systemd-boot stays installed as a fallback in the firmware boot menu.
 
-The `apps` step installs the developer tools, VS Code extensions, T3 Code and Spicetify. When it asks, open Spotify, log in, close Spotify, then press Enter.
+The `apps` step installs the developer tools, stintlog, VS Code extensions, T3 Code and Spicetify. When it asks, open Spotify, log in, close Spotify, then press Enter.
 
 ## Phase 3: from a TTY again
 
@@ -101,6 +101,7 @@ The script cannot do these steps, because they need a login, a secret or a choic
 5. In Helium, open Settings, then Privacy and security, then Security. Turn off "Use secure DNS". If secure DNS stays on, Helium skips Tailscale DNS and `.ts.net` addresses do not open.
 6. In Spotify, open the Marketplace tab and install the theme you use.
 7. Open System Settings, then Display & Monitor. Set the highest refresh rate the monitor and cable support (144 Hz on the Dahua over HDMI). The settings snapshot does not store the monitor, because that file holds the monitor serial number.
+8. For stintlog, write `~/.config/stintlog/config.json` as its README describes, and keep the file at mode 600, because it holds a token. Log in to Cloudflare in the stintlog folder, because the daily backup needs it. Then run `systemctl --user start stintlog-away.service`, and trust the hooks once in Codex with `/hooks`.
 
 ## On a different machine
 
