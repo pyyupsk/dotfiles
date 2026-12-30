@@ -39,6 +39,7 @@
 .config/user-dirs.dirs
 .config/user-dirs.locale
 .config/autostart
+.config/vesktop-flags.conf
 .config/Kvantum/kvantum.kvconfig
 .config/gtk-3.0/settings.ini
 .config/gtk-4.0/settings.ini
